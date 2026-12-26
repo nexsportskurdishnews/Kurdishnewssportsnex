@@ -1,0 +1,23 @@
+// هەر هێڵێک: [ژمارە, ناو, ئاڵا, وێنە]، لە گۆڵپارێزەوە بۆ هێرش
+const CLUBS=[
+{"id": "alaves", "name": "Alavés", "formation": "", "rows": []},
+{"id": "athletic", "name": "Athletic Bilbao", "formation": "", "rows": []},
+{"id": "atletico", "name": "Atlético Madrid", "formation": "", "rows": []},
+{"id": "barcelona", "name": "Barcelona", "formation": "4-3-3", "rows": [[[1, "گارسیا", "🇪🇸", "p-barcelona-1.jpg"]], [[24, "گارسیا", "🇪🇸", "p-barcelona-24.jpg"], [5, "کوبارسی", "🇪🇸", "p-barcelona-5.jpg"], [18, "مارتین", "🇪🇸", "p-barcelona-18.jpg"], [2, "کانسێلۆ", "🇵🇹", "p-barcelona-2.jpg"]], [[8, "پێدری", "🇪🇸", "p-barcelona-8.jpg"], [21, "دی یۆنگ", "🇳🇱", "p-barcelona-21.jpg"], [20, "ئۆلمۆ", "🇪🇸", "p-barcelona-20.jpg"]], [[10, "یامال", "🇪🇸", "p-barcelona-10.jpg"], [11, "ڕافینیا", "🇧🇷", "p-barcelona-11.jpg"], [17, "گۆردن", "🏴󠁧󠁢󠁥󠁮󠁧󠁿", "p-barcelona-17.jpg"]]]},
+{"id": "celta", "name": "Celta Vigo", "formation": "", "rows": []},
+{"id": "deportivo", "name": "Deportivo La Coruña", "formation": "", "rows": []},
+{"id": "elche", "name": "Elche", "formation": "", "rows": []},
+{"id": "espanyol", "name": "Espanyol", "formation": "", "rows": []},
+{"id": "getafe", "name": "Getafe", "formation": "", "rows": []},
+{"id": "levante", "name": "Levante", "formation": "", "rows": []},
+{"id": "malaga", "name": "Málaga", "formation": "", "rows": []},
+{"id": "osasuna", "name": "Osasuna", "formation": "", "rows": []},
+{"id": "racing", "name": "Racing Santander", "formation": "", "rows": []},
+{"id": "rayo", "name": "Rayo Vallecano", "formation": "", "rows": []},
+{"id": "betis", "name": "Real Betis", "formation": "", "rows": []},
+{"id": "madrid", "name": "Real Madrid", "formation": "4-2-3-1", "rows": [[[1, "کورتوا", "", "p-madrid-1.jpg"]], [[8, "ڤالڤێردی", "", "p-madrid-8.jpg"], [16, "کۆناتێ", "", "p-madrid-16.jpg"], [22, "ڕودیگەر", "", "p-madrid-22.jpg"], [17, "کوکورێیا", "", "p-madrid-17.jpg"]], [[14, "چوامێنی", "", "p-madrid-14.jpg"], [6, "کاماڤینگا", "", "p-madrid-6.jpg"]], [[15, "گولەر", "", "p-madrid-15.jpg"], [5, "بێلینگهام", "", "p-madrid-5.jpg"], [25, "دیۆماندی", "", "p-madrid-25.jpg"]], [[10, "مباپێ", "", "p-madrid-10.jpg"]]]},
+{"id": "sociedad", "name": "Real Sociedad", "formation": "", "rows": []},
+{"id": "sevilla", "name": "Sevilla", "formation": "", "rows": []},
+{"id": "valencia", "name": "Valencia", "formation": "", "rows": []},
+{"id": "villarreal", "name": "Villarreal", "formation": "", "rows": []},
+];
