@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded',()=>{
  const D=window.NEX_DATA||{channels:[],socials:[]}; const $=s=>document.querySelector(s); const $$=s=>document.querySelectorAll(s);
+ const page=location.pathname.split('/').pop()||'index.html';$$('#nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')===page));
  const year=$('#year'); if(year)year.textContent=new Date().getFullYear();
  const menu=$('#menuBtn'),nav=$('#nav'); if(menu&&nav)menu.addEventListener('click',()=>nav.classList.toggle('open'));
  const channelCard=c=>`<a class="tile channel-card" href="${c.url}" target="_blank" rel="noopener"><span class="tile-icon">${c.icon}</span><span class="channel-text"><h3>${c.ku}</h3><p>${c.en}</p></span><span class="open">↗</span></a>`;
@@ -40,12 +41,19 @@ document.addEventListener('DOMContentLoaded',()=>{
  if($('#homeMatches')){matches('#homeMatches','all');setInterval(()=>matches('#homeMatches','all'),60000)}
  if($('#matchesList')){tabs('#matchFilters',[{id:'all',name:'هەموو'}].concat(all),id=>{$('#matchesList').innerHTML='<div class="loading">بار دەکرێت...</div>';matches('#matchesList',id)});setInterval(()=>matches('#matchesList',current),60000)}
  let table='';
+ const logo=t=>{const u=t?.logos?.[0]?.href||t?.logo;return u?`<img src="${esc(u)}" alt="" width="22" height="22" style="object-fit:contain;vertical-align:middle;margin-left:8px" onerror="this.remove()">`:''};
+ async function scorers(id,key='goalsLeaders',title='گۆڵکاران',col='گۆڵ',sel='#scorers'){const box=$(sel);const more=`<a class="more" href="https://www.espn.com/soccer/stats/_/league/${id.toUpperCase()}" target="_blank" rel="noopener">لە ESPN ببینە ↗</a>`;
+  box.innerHTML=`<h2>${title}</h2>`+'<div class="loading">بار دەکرێت...</div>';
+  try{const d=await get(`${API}/site/v2/sports/soccer/${id}/statistics`);if(table!==id||!box.isConnected)return;
+   const list=d.stats?.find(x=>x.name===key)?.leaders||[];if(!list.length)throw Error('empty');
+   box.innerHTML=`<h2>${title}</h2><div class="table-wrap"><table style="min-width:0"><thead><tr><th>#</th><th>یاریزان</th><th>یانە</th><th>${col}</th></tr></thead><tbody>${list.slice(0,10).map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.athlete?.displayName)}</td><td>${logo(x.athlete?.team)}${esc(x.athlete?.team?.displayName)}</td><td><b>${esc(x.value)}</b></td></tr>`).join('')}</tbody></table></div>${more}`
+  }catch(e){if(box.isConnected)box.innerHTML=`<h2>${title}</h2><div class="empty">لیستەکە بار نەکرا.<br>${more}</div>`}}
  async function standings(id){const el=$('#standings');table=id;try{
   const d=await get(`${API}/v2/sports/soccer/${id}/standings`);if(table!==id)return;
   const list=d.children?.[0]?.standings?.entries||[];if(!list.length)throw Error('empty');
   const val=(x,n)=>x.stats.find(z=>z.name===n)?.displayValue??'–';
   list.sort((a,b)=>val(a,'rank')-val(b,'rank'));
-  el.innerHTML=`<h2>${all.find(l=>l.id===id).name}</h2><div class="table-wrap"><table><thead><tr><th>#</th><th>یانە</th><th>خاڵ</th><th>یاری</th><th>بردنەوە</th><th>یەکسان</th><th>دۆڕان</th><th>جیاوازی</th></tr></thead><tbody>${list.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.team?.displayName)}</td><td><b>${val(x,'points')}</b></td>${['gamesPlayed','wins','ties','losses','pointDifferential'].map(n=>`<td dir="ltr">${val(x,n)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+  el.innerHTML=`<h2>${all.find(l=>l.id===id).name}</h2><div class="table-wrap"><table><thead><tr><th>#</th><th>یانە</th><th>خاڵ</th><th>یاری</th><th>بردنەوە</th><th>یەکسان</th><th>دۆڕان</th><th>جیاوازی</th></tr></thead><tbody>${list.map((x,i)=>`<tr><td>${i+1}</td><td style="text-align:right;white-space:nowrap">${logo(x.team)}${esc(x.team?.displayName)}</td><td><b>${val(x,'points')}</b></td>${['gamesPlayed','wins','ties','losses','pointDifferential'].map(n=>`<td dir="ltr">${val(x,n)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div id="scorers"></div><div id="assists"></div>`;scorers(id);scorers(id,'assistsLeaders','ئەسیستکاران','ئەسیست','#assists')
  }catch(e){if(table===id)msg(el,'خشتە بار نەکرا. ('+esc(e.message)+')')}}
  if($('#standings')){tabs('#leagueFilters',all.filter(l=>l.id!=='uefa.nations'),id=>{$('#standings').innerHTML='<div class="loading">بار دەکرێت...</div>';standings(id)});setInterval(()=>standings(table),300000)}
  if($('#lineupList')){const el=$('#lineupList'),out=$('#lineupDetail');let lg='',pick='';
